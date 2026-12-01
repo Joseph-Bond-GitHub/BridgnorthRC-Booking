@@ -118,3 +118,4 @@ React applications are called 'single-page apps' because the entire app exists i
 1. Client queries site for `index.html`
 2. `index.html` contains an empty div and script tag pointing to `src/main.tsx`
 
+

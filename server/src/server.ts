@@ -1,17 +1,22 @@
 // To check the backend is working, http://localhost:5173 should show database time
 // If both front end and backend is functional, curl -X GET 'http://localhost:3000/api/health'
 // and curl -X GET 'http://localhost:5173/api/health' will return the database time
+
 import "dotenv/config"; // loads .env into process.env (must come first)
-import express from "express";
-import { pool } from "./db";
+import express from "express"; // express provides api constructing methods
+import { pool } from "./db"; // see src/db.ts
 
-const app = express();
+const app = express(); // create express application
 
-// Express 5 passes errors from async handlers to its error handling.
+// async is required to use await
 app.get("/api/health", async (_req, res) => {
+  // declare result as answer of SQL query
+  // pool.query assigns this query to one of the open db connections in the pool
+  // await pauses the execution of this function until the query is completed
   const result = await pool.query("SELECT now() AS db_time");
   res.json({ dbTime: result.rows[0].db_time });
 });
 
+// Define the port used for this application and print to terminal when server started  (for Dev)
 const port = 3000;//Number(process.env.PORT) || 3000;
 app.listen(port, () => console.log(`API on http://localhost:${port}`));
