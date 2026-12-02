@@ -18,5 +18,8 @@ app.get("/api/health", async (_req, res) => {
 });
 
 // Define the port used for this application and print to terminal when server started  (for Dev)
-const port = 3000;//Number(process.env.PORT) || 3000;
+const port = Number(process.env.PORT) || 3000;
+// starts the http server, telling express to listen for incoming requests on port 3000
+// Second argument is a callback that runs once after server starts successfully
+// Callback (defined by =>) is function, in this case it prints string to console
 app.listen(port, () => console.log(`API on http://localhost:${port}`));
