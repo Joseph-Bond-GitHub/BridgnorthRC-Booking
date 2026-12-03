@@ -7,5 +7,5 @@ import { Pool } from "pg"; //import pool method from pg node module
 // production (Plesk) sets DATABASE_URL instead, and .env is never uploaded there,
 // so fall back to DATABASE_URL when LOCAL_DATABASE_URL is not set
 export const pool = new Pool({
-  connectionString: process.env.LOCAL_DATABASE_URL ?? process.env.DATABASE_URL,
+  connectionString: process.env.DATABASE_URL,
 });
