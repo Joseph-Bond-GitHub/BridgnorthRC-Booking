@@ -1,5 +1,6 @@
 // This file contains the actual UI code
 import { useEffect, useState } from "react";
+import { getDBTime } from "./api/health";
 
 export default function App() {
   // useState: a value React remembers and redraws the screen when it changes
@@ -7,11 +8,24 @@ export default function App() {
 
   // useEffect with [] runs once, after the first draw
   useEffect(() => {
-    fetch("/api/health")
-      .then((r) => r.json())
-      .then((data) => setDbTime(data.dbTime))
-      .catch(() => setDbTime("error"));
+    getDBTime()
+      .then((time) => setDbTime(time))
+      .catch(() => setDbTime("error"))
   }, []);
 
-  return <h1>Database time: {dbTime}</h1>;
+  async function refreshDbTime() {
+    setDbTime("Fetching");
+    try {
+      setDbTime(await getDBTime());
+    } catch {
+      setDbTime("error");
+    }
+  }
+
+  return ( // <> needed to maintain hierarchy of elements when several adjacent elements used
+    <>
+      <h1>Database time: {dbTime}</h1>
+      <button onClick={refreshDbTime}>Check api/health </button>
+    </>
+  );
 }
