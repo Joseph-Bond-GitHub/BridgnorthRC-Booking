@@ -13,5 +13,11 @@ app.get("/api/health", async (_req, res) => {
   res.json({ dbTime: result.rows[0].db_time });
 });
 
+app.get("/api/boats", async (_req, res) => {
+  const result = await pool.query("SELECT name FROM equipment WHERE category = 'boat'");
+  //const result = await pool.query("SELECT current_database() AS db, current_schema() AS schema, (SELECT count(*) FROM information_schema.tables WHERE table_name = 'boat') AS boat_table_count");
+  res.json({ boats: result.rows });
+});
+
 const port = 3000;//Number(process.env.PORT) || 3000;
 app.listen(port, () => console.log(`API on http://localhost:${port}`));
