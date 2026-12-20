@@ -1,6 +1,6 @@
 
 //export makes function abailable elsewhere
-export async function getDBTime(): Promise<string> {
+export async function getDbTime(): Promise<string> {
   const result: Promise<string> =
     fetch("/api/health") //fetch the api/health endpoint as defined in server.ts
       .then((r) => r.json()) // parse the response into a JSON
