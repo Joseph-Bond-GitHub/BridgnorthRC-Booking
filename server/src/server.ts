@@ -14,7 +14,7 @@ app.get("/api/health", async (_req, res) => {
 });
 
 app.get("/api/boats", async (_req, res) => {
-  const result = await pool.query("SELECT name FROM equipment WHERE category = 'boat'");
+  const result = await pool.query("SELECT * FROM equipment JOIN boat ON equipment.equipment_id = boat.equipment_id WHERE equipment.category = 'boat'");
   //const result = await pool.query("SELECT current_database() AS db, current_schema() AS schema, (SELECT count(*) FROM information_schema.tables WHERE table_name = 'boat') AS boat_table_count");
   res.json({ boats: result.rows });
 });
