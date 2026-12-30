@@ -1,4 +1,4 @@
-import type { Boat } from "../objects/boatInterface";
+import type { Boat } from "../objects/boatObject";
 
 export async function getBoats(): Promise<Boat[]> {
   const result: Promise<Boat[]> =
