@@ -1,7 +1,8 @@
 // Fetch all boats in the db when clicked
 import { useEffect, useState } from "react";
 import { getBoats } from "../api/boats";
-import type { Boat } from "../objects/boatInterface";
+import type { Boat } from "../objects/boatObject";
+import { boatType } from "../objects/boatObject";
 import '../App.css';
 
 export default function BoatsListPage() {
@@ -55,6 +56,7 @@ export default function BoatsListPage() {
             <th>Last rigged as: (sweep, scull)</th>
             <th>Weight class</th>
             <th>Steering modes</th>
+            <th>Boat Type</th>
           </tr>
         </thead>
         <tbody>
@@ -67,6 +69,7 @@ export default function BoatsListPage() {
                   <td>{boat.last_rigged_as}</td>
                   <td>{boat.average_crew_weight}</td>
                   <td>{boat.steering_mode.toString().replace("{", "").replace("}", "").replace(",", ", ")}</td>
+                  <td>{boatType(boat.seats)}</td>
                 </tr>
             </>
             );

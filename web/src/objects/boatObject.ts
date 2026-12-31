@@ -12,7 +12,7 @@ type SteeringTypes = (typeof steers)[number][]; //array of the strings found in 
 export const rigging = (["scull", "sweep"]) as const;
 type RiggingType = (typeof rigging)[number];
 
-export class Boat {
+export interface Boat {
   equipment_id: number;
   name: string;
   locked: boolean;
@@ -26,13 +26,17 @@ export class Boat {
   average_crew_weight : number;
   boat_weight: number;
   last_rigged_as: RiggingType;
-  type = boatType(); // 1x, 2x, 2x, 2-, 4x, 4-, 4+, 8+
 }
-// WORKING IN PROGRESS = CONTINUE .......
-function boatType() {
+
+
+export function boatType(seats: number): string {
   let type: string = "";
-  type += this.seats.toString();
-  if (this.steering_mode.includes("coxed")) {
-    type +=
+  if (seats == 1) { // if single has to be scull
+    type += "1x";
+  } else if (seats == 8) {
+    type += "8+";
+  } else {
+    type += seats.toString() + "x, " + seats.toString() + "+, " + seats.toString() + "-";
   }
+  return type;
 }
